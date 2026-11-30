@@ -33,8 +33,20 @@
           default = pkgs.mkShell {
             nativeBuildInputs = [ pkgs.pkg-config ];
             buildInputs = libs;
-            # GPUI loads Vulkan, Wayland and xkbcommon at runtime.
-            LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath libs;
+            shellHook = ''
+              # GPUI loads Vulkan, Wayland and xkbcommon at runtime.
+              export LD_LIBRARY_PATH="${pkgs.lib.makeLibraryPath libs}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+              # WSL: Mesa's D3D12 driver gives hardware OpenGL. It needs the host GPU libraries
+              # and, on some machines, the adapter name (e.g. MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA);
+              # without one it falls back to llvmpipe (software).
+              if [ -d /usr/lib/wsl/lib ]; then
+                export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/lib/wsl/lib"
+                if [ -n "''${MESA_D3D12_DEFAULT_ADAPTER_NAME:-}" ]; then
+                  export GALLIUM_DRIVER="''${GALLIUM_DRIVER:-d3d12}"
+                fi
+              fi
+            '';
           };
         }
       );

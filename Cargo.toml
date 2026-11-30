@@ -31,10 +31,13 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+async-channel = "2"
 gpui = "0.2.2"
+image = { version = "0.25", default-features = false }
 # Not used directly. gpui 0.2.2 pulls in xattr 0.2.3, which needs `libc::ENOATTR` on Linux;
 # libc removed that constant in 0.2.190. Drop this pin once gpui no longer depends on xattr 0.2.
 libc = ">=0.2, <0.2.190"
+renderer = { version = "0.1.0", path = "crates/renderer" }
 
 [lints]
 workspace = true

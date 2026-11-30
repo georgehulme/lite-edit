@@ -1,6 +1,7 @@
 //! lite-edit: a viewer and editor for Litematica schematics.
 
 mod fonts;
+mod plate;
 mod theme;
 mod window;
 
