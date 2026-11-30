@@ -60,5 +60,8 @@ impl Render for Folio {
             .size_full()
             .bg(theme.paper.base)
             .text_color(theme.ink.primary)
+            .font_family(theme.font.ui_family.clone())
+            .text_size(theme.font.ui_size)
+            .font_weight(theme.font.body_weight)
     }
 }

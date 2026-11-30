@@ -67,11 +67,11 @@ The window is one open page. Every region has a fixed home and a name:
 
 | Region         | Role                                                                 | Size |
 |----------------|----------------------------------------------------------------------|------|
-| **Rubric**     | Title bar: document name, open regions as ledger tabs, mode, settings | 32px tall |
+| **Rubric**     | Title bar: document name, open regions as ledger tabs, mode, settings. Window controls follow the OS convention (left on macOS, right elsewhere) | 32px tall |
 | **Quill Rack** | Tool palette, vertical, docked left, grouped (§6)                    | 48px (icons) / 200px expanded |
 | **Plate**      | 3D viewport. The sacred space. Nothing overlaps it except the gizmo and the construction-line overlay | Fills the remaining space |
 | **Strata**     | Y-level slice control, drawn as a horizontal ruler with tick engravings | 28px tall, collapsible |
-| **Marginalia** | Right column: inspector, block palette, layers/regions, material list. Stacked sections with ruled headings, never tabs-in-tabs | 280–360px, resizable |
+| **Marginalia** | Right column: inspector, block palette, layers/regions, material list, environment (time of day, weather, dimension for shader packs). Stacked sections with ruled headings, never tabs-in-tabs | 280–360px, resizable |
 | **Colophon**   | Status bar. Mono type. Also where *all* transient messages appear    | 24px |
 
 **Rules**
@@ -132,6 +132,24 @@ The same notebook written on slate in chalk. Not "dark mode grey".
 A blueprint: paper `#1F3A5C`, ink `#E8EEF5`, faint `#4F6E92`, and pigments shifted to stay readable
 on blue. It's for users who want the "technical plan" mood.
 
+The remaining tokens are provisional (derived, not yet designed). Every pigment and `ink.secondary`
+meets 4.5:1 on all three Cyanotype papers.
+
+| Token               | Hex       |
+|---------------------|-----------|
+| `paper.base`        | `#1F3A5C` |
+| `paper.raised`      | `#27466D` |
+| `paper.sunken`      | `#19304D` |
+| `paper.plate`       | `#172C47` |
+| `ink.primary`       | `#E8EEF5` |
+| `ink.secondary`     | `#B8C7D9` |
+| `ink.faint`         | `#4F6E92` |
+| `pigment.sanguine`  | `#F7A48C` |
+| `pigment.lapis`     | `#A9C4F0` |
+| `pigment.verdigris` | `#7FD1B9` |
+| `pigment.glowstone` | `#F2C75C` |
+| `pigment.nether`    | `#F59AA3` |
+
 ### 4.4 Colour Rules
 - **No pigment is decorative.** Each one carries exactly the meaning in the table. If you need a new
   meaning, add a token and document it here.
@@ -142,6 +160,8 @@ on blue. It's for users who want the "technical plan" mood.
   user needs to read.
 - Block colours in the 3D scene come from the game textures. Never tint the world with theme colours.
   Only overlays (selection, ghosts, grid) use pigments.
+- When a shader pack is active, the pack draws the sky and it replaces the `paper.plate` clear
+  colour. Overlays still use theme pigments.
 
 ---
 
@@ -198,6 +218,9 @@ caps on hover and in the expanded rack.
 | UI / body        | **Alegreya Sans**                           | 13px / 400, 500 for labels                     | Humanist, warm, legible at small sizes |
 | Numeric / data   | **JetBrains Mono** or **Iosevka**           | 12px / 400, tabular                            | Coordinates, block IDs, NBT, shortcuts |
 
+Bundled in `assets/fonts/` with their OFL licences: EB Garamond SemiBold, Alegreya Sans Regular and
+Medium, JetBrains Mono Regular. Add a file there (and to `src/fonts.rs`) before using a new weight.
+
 - Section headings use small caps, and their rule runs out to the edge of the panel:
   `MATERIALS ─────────────`.
 - Numbers that change (coordinates, counts) are **always** mono and tabular, so they don't jitter.
@@ -235,8 +258,9 @@ The impossible-geometry flavour is a **seasoning**:
 
 - Preferences open as a **docked view that replaces the plate**, not as a modal on top of it. The
   rubric and colophon stay visible.
-- The left edge shows **thumb-index tabs** (like an old ledger): Appearance, Viewport, Controls &
-  Keybinds, Tools, Files & Paths, Performance, About.
+- The left edge shows **thumb-index tabs** (like an old ledger): Appearance, Viewport, Packs
+  (resource pack order, shader pack and its options), Controls & Keybinds, Tools, Files & Paths,
+  Performance, About.
 - Each setting is one row: a label (sans), an optional help line (`ink.secondary`, 12px), and the
   control on the right. Rows are separated by hairlines. There are no cards.
 - **Appearance** includes: theme (Vellum / Deepslate / Cyanotype / follow system), UI scale

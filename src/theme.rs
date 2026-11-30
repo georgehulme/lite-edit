@@ -4,7 +4,7 @@
 
 use std::time::Duration;
 
-use gpui::{App, Global, Pixels, Rgba, SharedString, WindowAppearance, px, rgb};
+use gpui::{App, FontWeight, Global, Pixels, Rgba, SharedString, WindowAppearance, px, rgb};
 
 /// Built-in themes (DESIGN.md §4).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -85,6 +85,9 @@ pub struct Font {
     pub ui_size: Pixels,
     pub help_size: Pixels,
     pub mono_size: Pixels,
+    pub display_weight: FontWeight,
+    pub body_weight: FontWeight,
+    pub label_weight: FontWeight,
 }
 
 /// Animation durations (DESIGN.md §8). Easing is always ease-out.
@@ -142,6 +145,9 @@ impl Theme {
                 ui_size: px(13.0),
                 help_size: px(12.0),
                 mono_size: px(12.0),
+                display_weight: FontWeight::SEMIBOLD,
+                body_weight: FontWeight::NORMAL,
+                label_weight: FontWeight::MEDIUM,
             },
             motion: Motion {
                 press: Duration::from_millis(90),
@@ -215,8 +221,8 @@ fn deepslate() -> (Paper, Ink, Pigment) {
     )
 }
 
-/// DESIGN.md §4.3 fixes only base paper, primary ink and faint ink. The other values are
-/// provisional derivations until the design file specifies them.
+/// DESIGN.md §4.3 lists these values; everything beyond base paper and primary/faint ink is
+/// provisional there too.
 fn cyanotype() -> (Paper, Ink, Pigment) {
     (
         Paper {
@@ -231,11 +237,11 @@ fn cyanotype() -> (Paper, Ink, Pigment) {
             faint: rgb(0x004F_6E92),
         },
         Pigment {
-            sanguine: rgb(0x00F0_8A6E),
+            sanguine: rgb(0x00F7_A48C),
             lapis: rgb(0x00A9_C4F0),
             verdigris: rgb(0x007F_D1B9),
             glowstone: rgb(0x00F2_C75C),
-            nether: rgb(0x00F0_7A86),
+            nether: rgb(0x00F5_9AA3),
         },
     )
 }
