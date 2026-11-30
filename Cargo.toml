@@ -1,12 +1,12 @@
-[package]
-name = "lite-edit"
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
 
-[dependencies]
-gpui = "0.2.2"
-
-[lints.clippy]
+[workspace.lints.clippy]
 pedantic = { level = "deny", priority = -1 }
 nursery = { level = "deny", priority = -1 }
 
@@ -24,3 +24,17 @@ panic_in_result_fn = "deny"
 panic = "deny"
 exit = "deny"
 as_conversions = "deny"
+
+[package]
+name = "lite-edit"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+gpui = "0.2.2"
+# Not used directly. gpui 0.2.2 pulls in xattr 0.2.3, which needs `libc::ENOATTR` on Linux;
+# libc removed that constant in 0.2.190. Drop this pin once gpui no longer depends on xattr 0.2.
+libc = ">=0.2, <0.2.190"
+
+[lints]
+workspace = true

@@ -1,0 +1,5 @@
+# The panic-denying lints in Cargo.toml apply to shipped code. Tests may assert freely.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-panic-in-tests = true
