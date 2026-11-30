@@ -1,9 +1,11 @@
 //! The main application window.
 
 use gpui::{
-    App, AppContext, Bounds, Context, IntoElement, Pixels, Render, Size, Styled, TitlebarOptions,
-    Window, WindowBounds, WindowOptions, div, px, size,
+    App, AppContext, Bounds, Context, IntoElement, Pixels, Render, Size, Styled, Subscription,
+    TitlebarOptions, Window, WindowBounds, WindowOptions, div, px, size,
 };
+
+use crate::theme::Theme;
 
 /// Identifies the app to the desktop environment (Wayland app id, X11 window class).
 const APP_ID: &str = "lite-edit";
@@ -28,15 +30,35 @@ pub fn open_main_window(cx: &mut App) -> gpui::Result<()> {
         window_min_size: Some(MIN_SIZE),
         ..WindowOptions::default()
     };
-    cx.open_window(options, |_window, cx| cx.new(|_cx| Folio))?;
+    cx.open_window(options, |window, cx| {
+        Theme::follow_appearance(window.appearance(), cx);
+        cx.new(|cx| Folio::new(window, cx))
+    })?;
     Ok(())
 }
 
 /// Root view of the main window. The folio regions (DESIGN.md §3) will be composed here.
-struct Folio;
+struct Folio {
+    _appearance: Subscription,
+}
+
+impl Folio {
+    fn new(window: &mut Window, cx: &Context<Self>) -> Self {
+        let appearance = cx.observe_window_appearance(window, |_, window, cx| {
+            Theme::follow_appearance(window.appearance(), cx);
+        });
+        Self {
+            _appearance: appearance,
+        }
+    }
+}
 
 impl Render for Folio {
-    fn render(&mut self, _window: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
-        div().size_full()
+    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let theme = cx.global::<Theme>();
+        div()
+            .size_full()
+            .bg(theme.paper.base)
+            .text_color(theme.ink.primary)
     }
 }

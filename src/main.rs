@@ -1,5 +1,6 @@
 //! lite-edit: a viewer and editor for Litematica schematics.
 
+mod theme;
 mod window;
 
 use gpui::{App, Application};
