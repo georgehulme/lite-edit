@@ -4,7 +4,12 @@
 
 use std::time::Duration;
 
-use gpui::{App, FontWeight, Global, Pixels, Rgba, SharedString, WindowAppearance, px, rgb};
+use std::sync::Arc;
+
+use gpui::{
+    App, FontFeatures, FontStyle, FontWeight, Global, Pixels, Rgba, SharedString, WindowAppearance,
+    px, rgb,
+};
 
 /// Built-in themes (DESIGN.md §4).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -15,12 +20,77 @@ pub enum ThemeName {
 }
 
 impl ThemeName {
+    pub const ALL: [Self; 3] = [Self::Vellum, Self::Deepslate, Self::Cyanotype];
+
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::Vellum => "Vellum",
+            Self::Deepslate => "Deepslate",
+            Self::Cyanotype => "Cyanotype",
+        }
+    }
+
+    /// Identifier used in settings and theme files.
+    pub const fn id(self) -> &'static str {
+        match self {
+            Self::Vellum => "vellum",
+            Self::Deepslate => "deepslate",
+            Self::Cyanotype => "cyanotype",
+        }
+    }
+
+    pub fn from_id(id: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|name| name.id() == id)
+    }
+
     /// Vellum for light system appearance, Deepslate for dark.
     pub const fn for_appearance(appearance: WindowAppearance) -> Self {
         match appearance {
             WindowAppearance::Light | WindowAppearance::VibrantLight => Self::Vellum,
             WindowAppearance::Dark | WindowAppearance::VibrantDark => Self::Deepslate,
         }
+    }
+}
+
+/// Which theme to use: the one matching the system appearance, a built-in, or a user theme file.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub enum ThemeChoice {
+    #[default]
+    FollowSystem,
+    Builtin(ThemeName),
+    /// A theme file from the user's themes folder, by file stem.
+    User(SharedString),
+}
+
+impl Global for ThemeChoice {}
+
+const USER_PREFIX: &str = "user:";
+
+impl ThemeChoice {
+    /// Stores the choice, applies it immediately and saves it.
+    pub fn apply(self, appearance: WindowAppearance, cx: &mut App) {
+        cx.set_global(self);
+        Theme::follow_appearance(appearance, cx);
+        crate::settings::save(cx);
+    }
+
+    /// The value written to the settings file.
+    pub fn to_setting(&self) -> String {
+        match self {
+            Self::FollowSystem => "follow-system".to_owned(),
+            Self::Builtin(name) => name.id().to_owned(),
+            Self::User(stem) => format!("{USER_PREFIX}{stem}"),
+        }
+    }
+
+    pub fn from_setting(value: &str) -> Option<Self> {
+        if value == "follow-system" {
+            return Some(Self::FollowSystem);
+        }
+        if let Some(stem) = value.strip_prefix(USER_PREFIX) {
+            return Some(Self::User(SharedString::from(stem.to_owned())));
+        }
+        ThemeName::from_id(value).map(Self::Builtin)
     }
 }
 
@@ -90,6 +160,38 @@ pub struct Font {
     pub label_weight: FontWeight,
 }
 
+/// Fixed dimensions of regions and controls (DESIGN.md §3, §11, §12).
+#[derive(Clone, Copy, Debug)]
+pub struct Metrics {
+    pub rubric_height: Pixels,
+    pub colophon_height: Pixels,
+    pub strata_height: Pixels,
+    pub rack_width: Pixels,
+    pub rack_button_height: Pixels,
+    pub rack_expanded_width: Pixels,
+    pub margin_min_width: Pixels,
+    pub margin_default_width: Pixels,
+    pub margin_max_width: Pixels,
+    pub row_height: Pixels,
+    pub control_height: Pixels,
+    pub icon_inline: Pixels,
+    pub icon_rack: Pixels,
+    pub swatch: Pixels,
+    /// Hairline rules and slip borders.
+    pub hairline: Pixels,
+    /// Gap inside a double rule, and the active-tool ribbon and focus-rule width.
+    pub heavy: Pixels,
+    /// Offset of the solid shadow under slips.
+    pub slip_offset: Pixels,
+    /// 45° hatching (DESIGN.md §5): line width and spacing in pixels; sparse for disabled.
+    pub hatch_line: f32,
+    pub hatch_gap: f32,
+    pub hatch_sparse_gap: f32,
+    /// Edge length of one cube in the empty-plate watermark, and its opacity (DESIGN.md §9).
+    pub watermark_block: Pixels,
+    pub watermark_opacity: f32,
+}
+
 /// Animation durations (DESIGN.md §8). Easing is always ease-out.
 #[derive(Clone, Copy, Debug)]
 pub struct Motion {
@@ -100,13 +202,15 @@ pub struct Motion {
 
 #[derive(Clone, Debug)]
 pub struct Theme {
-    pub name: ThemeName,
+    /// `vellum`, `deepslate`, `cyanotype`, or `user:<file stem>`.
+    pub id: SharedString,
     pub paper: Paper,
     pub ink: Ink,
     pub pigment: Pigment,
     pub space: Space,
     pub radius: Radius,
     pub font: Font,
+    pub metrics: Metrics,
     pub motion: Motion,
 }
 
@@ -120,7 +224,7 @@ impl Theme {
             ThemeName::Cyanotype => cyanotype(),
         };
         Self {
-            name,
+            id: name.id().into(),
             paper,
             ink,
             pigment,
@@ -149,6 +253,30 @@ impl Theme {
                 body_weight: FontWeight::NORMAL,
                 label_weight: FontWeight::MEDIUM,
             },
+            metrics: Metrics {
+                rubric_height: px(32.0),
+                colophon_height: px(24.0),
+                strata_height: px(28.0),
+                rack_width: px(48.0),
+                rack_button_height: px(32.0),
+                rack_expanded_width: px(200.0),
+                margin_min_width: px(280.0),
+                margin_default_width: px(320.0),
+                margin_max_width: px(360.0),
+                row_height: px(24.0),
+                control_height: px(28.0),
+                icon_inline: px(16.0),
+                icon_rack: px(20.0),
+                swatch: px(24.0),
+                hairline: px(1.0),
+                heavy: px(2.0),
+                slip_offset: px(2.0),
+                hatch_line: 1.0,
+                hatch_gap: 4.0,
+                hatch_sparse_gap: 8.0,
+                watermark_block: px(48.0),
+                watermark_opacity: 0.45,
+            },
             motion: Motion {
                 press: Duration::from_millis(90),
                 fold: Duration::from_millis(140),
@@ -157,20 +285,30 @@ impl Theme {
         }
     }
 
-    /// Installs the theme matching the system appearance and redraws every window
+    /// Applies the user's theme choice for the given system appearance and redraws every window
     /// (DESIGN.md §13).
     ///
     /// The appearance must come from a [`gpui::Window`]: on X11, gpui 0.2.2 panics if
     /// `App::window_appearance` is called while the application is launching.
     pub fn follow_appearance(appearance: WindowAppearance, cx: &mut App) {
-        let name = ThemeName::for_appearance(appearance);
+        let system = || Self::builtin(ThemeName::for_appearance(appearance));
+        let choice = cx.try_global::<ThemeChoice>().cloned().unwrap_or_default();
+        let theme = match choice {
+            ThemeChoice::FollowSystem => system(),
+            ThemeChoice::Builtin(name) => Self::builtin(name),
+            ThemeChoice::User(stem) => cx
+                .try_global::<crate::user_themes::UserThemes>()
+                .and_then(|themes| themes.get(&stem))
+                .cloned()
+                .unwrap_or_else(system),
+        };
         if cx
             .try_global::<Self>()
-            .is_some_and(|theme| theme.name == name)
+            .is_some_and(|current| current.id == theme.id)
         {
             return;
         }
-        cx.set_global(Self::builtin(name));
+        cx.set_global(theme);
         cx.refresh_windows();
     }
 }
@@ -244,4 +382,40 @@ fn cyanotype() -> (Paper, Ink, Pigment) {
             nether: rgb(0x00F5_9AA3),
         },
     )
+}
+
+impl Font {
+    /// Headings: display face, small caps (DESIGN.md §7).
+    pub fn heading(&self) -> gpui::Font {
+        Self::font(&self.display_family, self.display_weight, &[("smcp", 1)])
+    }
+
+    /// Body and labels.
+    pub fn ui(&self, weight: FontWeight) -> gpui::Font {
+        Self::font(&self.ui_family, weight, &[])
+    }
+
+    /// Numbers that change: tabular figures so they don't jitter (DESIGN.md §7).
+    pub fn mono(&self) -> gpui::Font {
+        Self::font(
+            &self.mono_family,
+            self.body_weight,
+            &[("tnum", 1), ("calt", 0)],
+        )
+    }
+
+    fn font(family: &SharedString, weight: FontWeight, features: &[(&str, u32)]) -> gpui::Font {
+        gpui::Font {
+            family: family.clone(),
+            features: FontFeatures(Arc::new(
+                features
+                    .iter()
+                    .map(|(tag, value)| ((*tag).to_owned(), *value))
+                    .collect(),
+            )),
+            fallbacks: None,
+            weight,
+            style: FontStyle::Normal,
+        }
+    }
 }

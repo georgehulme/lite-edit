@@ -12,6 +12,11 @@
   before `nix develop`; without it the viewport falls back to llvmpipe (software, ~5 fps).
 - Viewport benchmark (no UI): `cargo run --release -p renderer --example readback_bench`.
   In the app, `LITE_EDIT_PLATE_CONTINUOUS=1` and `LITE_EDIT_PLATE_SIZE=WxH` print plate timings.
+- Headless render check: `cargo run --release -p renderer --example render_schematic --
+  <file.litematic> <client.jar> <out.png>`. Real-file codec check: `cargo test -p schematic
+  --test litematic_samples -- --ignored` (samples in `target/litematic-samples/`, never committed).
+- Vanilla assets: client jars are found in launcher installs or `~/.cache/lite-edit/versions/`;
+  never commit Mojang files. `cargo run --release -p assets --example smoke` loads a real jar.
 - `libc` is pinned below 0.2.190 in `Cargo.toml` because gpui's `xattr` dependency needs
   `libc::ENOATTR`. Remove the pin only once gpui no longer depends on `xattr` 0.2.
 

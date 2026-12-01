@@ -31,13 +31,23 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+assets = { version = "0.1.0", path = "crates/assets" }
 async-channel = "2"
+blockdata = { version = "0.1.0", path = "crates/blockdata" }
+directories = "6"
+edit = { version = "0.1.0", path = "crates/edit" }
+glam = "0.34"
 gpui = "0.2.2"
 image = { version = "0.25", default-features = false }
 # Not used directly. gpui 0.2.2 pulls in xattr 0.2.3, which needs `libc::ENOATTR` on Linux;
 # libc removed that constant in 0.2.190. Drop this pin once gpui no longer depends on xattr 0.2.
 libc = ">=0.2, <0.2.190"
+mesher = { version = "0.1.0", path = "crates/mesher" }
+num-traits = "0.2"
 renderer = { version = "0.1.0", path = "crates/renderer" }
+schematic = { version = "0.1.0", path = "crates/schematic" }
+serde = { version = "1", features = ["derive"] }
+toml = "0.9"
 
 [lints]
 workspace = true

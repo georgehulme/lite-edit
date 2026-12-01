@@ -44,10 +44,19 @@ impl fmt::Display for ContextError {
 
 impl std::error::Error for ContextError {}
 
+#[cfg(target_os = "macos")]
+mod cgl;
+#[cfg(target_os = "windows")]
+mod wgl;
+
+#[cfg(target_os = "macos")]
+pub use cgl::HeadlessContext;
 #[cfg(target_os = "linux")]
 pub use linux::HeadlessContext;
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
 pub use unsupported::HeadlessContext;
+#[cfg(target_os = "windows")]
+pub use wgl::HeadlessContext;
 
 #[cfg(target_os = "linux")]
 mod linux {
@@ -300,14 +309,13 @@ mod linux {
     }
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
 mod unsupported {
     use std::convert::Infallible;
 
     use super::{ContextError, ContextInfo};
 
-    /// Headless contexts are not implemented on this OS yet (planned: CGL on macOS, WGL with a
-    /// hidden window on Windows).
+    /// Headless contexts are implemented for Linux (EGL), macOS (CGL) and Windows (WGL) only.
     pub struct HeadlessContext {
         never: Infallible,
     }

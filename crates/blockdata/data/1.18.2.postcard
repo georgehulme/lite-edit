@@ -1,0 +1,211 @@
+1.18.2¾._snowytruefalsestage01level0123456789101112131415axisxyzdistance1234567
+persistenttruefalsefacingnortheastsouthwestupdown	triggeredtruefalse
+instrumentharpbasedrumsnarehatbassflutebellguitarchime	xylophoneiron_xylophonecow_bell
+didgeridoobitbanjoplingnote0123456789101112131415161718192021222324poweredtruefalsefacingnorthsouthwesteastoccupiedtruefalsepartheadfootshapenorth_south	east_westascending_eastascending_westascending_northascending_southwaterloggedtruefalseextendedtruefalsehalfupperlowershorttruefalsetypenormalstickyunstabletruefalseage0123456789101112131415easttruefalsenorthtruefalsesouthtruefalseuptruefalsewesttruefalsehalftopbottomshapestraight
+inner_leftinner_right
+outer_leftouter_righttypesingleleftrighteastupsidenonenorthupsidenonepower0123456789101112131415southupsidenonewestupsidenoneage01234567moisture01234567littruefalserotation0123456789101112131415hingeleftrightopentruefalseshape
+north_south	east_westascending_eastascending_westascending_northascending_south
+south_east
+south_west
+north_west
+north_eastfacefloorwallceilinglayers12345678
+has_recordtruefalseaxisxzbites0123456delay1234lockedtruefalsedowntruefalsein_walltruefalseage0123has_bottle_0truefalsehas_bottle_1truefalsehas_bottle_2truefalselevel123eyetruefalseage012attachedtruefalsedisarmedtruefalseconditionaltruefalseeastnonelowtallnorthnonelowtallsouthnonelowtallwestnonelowtallmodecomparesubtractinvertedtruefalseenabledtruefalsefacingdownnorthsouthwesteasttypetopbottomdoubleage012345age012345678910111213141516171819202122232425eggs1234hatch012pickles1234age01leavesnonesmalllargedragtruefalsebottomtruefalsedistance01234567has_booktruefalse
+attachmentfloorceilingsingle_walldouble_wallhangingtruefalsesignal_firetruefalsemodesaveloadcornerdataorientation	down_east
+down_north
+down_south	down_westup_eastup_northup_southup_westwest_upeast_upnorth_upsouth_uplevel	012345678honey_level012345charges01234candles1234sculk_sensor_phaseinactiveactivecooldown	thickness	tip_mergetipfrustummiddlebasevertical_directionupdownberriestruefalsetiltnoneunstablepartialfullstonegranitepolished_granitedioritepolished_dioriteandesitepolished_andesitegrass_blockdirtcoarse_dirtpodzolcobblestone
+oak_planksspruce_planksbirch_planksjungle_planksacacia_planksdark_oak_planksoak_saplingspruce_saplingbirch_saplingjungle_saplingacacia_saplingdark_oak_saplingbedrocksandred_sandgravelgold_oredeepslate_gold_oreiron_oredeepslate_iron_orecoal_oredeepslate_coal_orenether_gold_oreoak_log
+spruce_log	birch_log
+jungle_log
+acacia_logdark_oak_logstripped_spruce_logstripped_birch_logstripped_jungle_logstripped_acacia_logstripped_dark_oak_logstripped_oak_logoak_woodspruce_wood
+birch_woodjungle_woodacacia_wooddark_oak_woodstripped_oak_woodstripped_spruce_woodstripped_birch_woodstripped_jungle_woodstripped_acacia_woodstripped_dark_oak_wood
+oak_leavesspruce_leavesbirch_leavesjungle_leavesacacia_leavesdark_oak_leavesazalea_leavesflowering_azalea_leavessponge
+wet_spongeglass	lapis_oredeepslate_lapis_orelapis_block	dispenser	sandstonechiseled_sandstonecut_sandstone
+note_block	white_bed
+orange_bedmagenta_bedlight_blue_bed
+yellow_bedlime_bedpink_bedgray_bedlight_gray_bedcyan_bed
+purple_bedblue_bed	brown_bed	green_bedred_bed	black_bedpowered_raildetector_railsticky_pistoncobwebgrassfern	dead_bushseagrasspiston
+white_woolorange_woolmagenta_woollight_blue_woolyellow_wool	lime_wool	pink_wool	gray_woollight_gray_wool	cyan_woolpurple_wool	blue_wool
+brown_wool
+green_woolred_wool
+black_wool	dandelionpoppyblue_orchidalliumazure_bluet	red_tuliporange_tulipwhite_tulip
+pink_tulipoxeye_daisy
+cornflowerwither_roselily_of_the_valleybrown_mushroomred_mushroom
+gold_block
+iron_blockbrickstnt	bookshelfmossy_cobblestoneobsidiantorchspawner
+oak_stairschestredstonediamond_oredeepslate_diamond_orediamond_blockcrafting_tablewheat_seedsfarmlandfurnaceoak_signspruce_sign
+birch_signacacia_signjungle_signdark_oak_signoak_doorladderrailcobblestone_stairsleverstone_pressure_plate	iron_dooroak_pressure_platespruce_pressure_platebirch_pressure_platejungle_pressure_plateacacia_pressure_platedark_oak_pressure_plateredstone_oredeepslate_redstone_oreredstone_torchstone_buttonsnowice
+snow_blockcactusclay
+sugar_canejukebox	oak_fencepumpkin
+netherrack	soul_sand	soul_soilbasaltpolished_basalt
+soul_torch	glowstonecarved_pumpkinjack_o_lanterncakerepeaterwhite_stained_glassorange_stained_glassmagenta_stained_glasslight_blue_stained_glassyellow_stained_glasslime_stained_glasspink_stained_glassgray_stained_glasslight_gray_stained_glasscyan_stained_glasspurple_stained_glassblue_stained_glassbrown_stained_glassgreen_stained_glassred_stained_glassblack_stained_glassoak_trapdoorspruce_trapdoorbirch_trapdoorjungle_trapdooracacia_trapdoordark_oak_trapdoorstone_bricksmossy_stone_brickscracked_stone_brickschiseled_stone_bricksinfested_stoneinfested_cobblestoneinfested_stone_bricksinfested_mossy_stone_bricksinfested_cracked_stone_bricksinfested_chiseled_stone_bricksbrown_mushroom_blockred_mushroom_blockmushroom_stem	iron_barschain
+glass_panemelonpumpkin_seedsmelon_seedsvineglow_lichenoak_fence_gatebrick_stairsstone_brick_stairsmyceliumlily_padnether_bricksnether_brick_fencenether_brick_stairsnether_wartenchanting_tablebrewing_standcauldronend_portal_frame	end_stone
+dragon_eggredstone_lampcocoa_beanssandstone_stairsemerald_oredeepslate_emerald_oreender_chesttripwire_hookstringemerald_blockspruce_stairsbirch_stairsjungle_stairscommand_blockbeaconcobblestone_wallmossy_cobblestone_wall
+flower_potcarrotpotato
+oak_buttonspruce_buttonbirch_buttonjungle_buttonacacia_buttondark_oak_buttonskeleton_skullwither_skeleton_skullzombie_headplayer_headcreeper_headdragon_headanvilchipped_anvildamaged_anviltrapped_chestlight_weighted_pressure_plateheavy_weighted_pressure_plate
+comparatordaylight_detectorredstone_blocknether_quartz_orehopperquartz_blockchiseled_quartz_blockquartz_pillarquartz_stairsactivator_raildropperwhite_terracottaorange_terracottamagenta_terracottalight_blue_terracottayellow_terracottalime_terracottapink_terracottagray_terracottalight_gray_terracottacyan_terracottapurple_terracottablue_terracottabrown_terracottagreen_terracottared_terracottablack_terracottawhite_stained_glass_paneorange_stained_glass_panemagenta_stained_glass_panelight_blue_stained_glass_paneyellow_stained_glass_panelime_stained_glass_panepink_stained_glass_panegray_stained_glass_panelight_gray_stained_glass_panecyan_stained_glass_panepurple_stained_glass_paneblue_stained_glass_panebrown_stained_glass_panegreen_stained_glass_panered_stained_glass_paneblack_stained_glass_paneacacia_stairsdark_oak_stairsslime_blockbarrierlightiron_trapdoor
+prismarineprismarine_bricksdark_prismarineprismarine_stairsprismarine_brick_stairsdark_prismarine_stairsprismarine_slabprismarine_brick_slabdark_prismarine_slabsea_lantern	hay_blockwhite_carpetorange_carpetmagenta_carpetlight_blue_carpetyellow_carpetlime_carpetpink_carpetgray_carpetlight_gray_carpetcyan_carpetpurple_carpetblue_carpetbrown_carpetgreen_carpet
+red_carpetblack_carpet
+terracotta
+coal_block
+packed_ice	sunflowerlilac	rose_bushpeony
+tall_grass
+large_fernwhite_bannerorange_bannermagenta_bannerlight_blue_banneryellow_bannerlime_bannerpink_bannergray_bannerlight_gray_bannercyan_bannerpurple_bannerblue_bannerbrown_bannergreen_banner
+red_bannerblack_bannerred_sandstonechiseled_red_sandstonecut_red_sandstonered_sandstone_stairsoak_slabspruce_slab
+birch_slabjungle_slabacacia_slabdark_oak_slab
+stone_slabsmooth_stone_slabsandstone_slabcut_sandstone_slabpetrified_oak_slabcobblestone_slab
+brick_slabstone_brick_slabnether_brick_slabquartz_slabred_sandstone_slabcut_red_sandstone_slabpurpur_slabsmooth_stonesmooth_sandstonesmooth_quartzsmooth_red_sandstonespruce_fence_gatebirch_fence_gatejungle_fence_gateacacia_fence_gatedark_oak_fence_gatespruce_fencebirch_fencejungle_fenceacacia_fencedark_oak_fencespruce_door
+birch_doorjungle_dooracacia_doordark_oak_doorend_rodchorus_plantchorus_flowerpurpur_blockpurpur_pillarpurpur_stairsend_stone_bricksbeetroot_seeds	dirt_pathrepeating_command_blockchain_command_blockmagma_blocknether_wart_blockred_nether_bricks
+bone_blockstructure_voidobservershulker_boxwhite_shulker_boxorange_shulker_boxmagenta_shulker_boxlight_blue_shulker_boxyellow_shulker_boxlime_shulker_boxpink_shulker_boxgray_shulker_boxlight_gray_shulker_boxcyan_shulker_boxpurple_shulker_boxblue_shulker_boxbrown_shulker_boxgreen_shulker_boxred_shulker_boxblack_shulker_boxwhite_glazed_terracottaorange_glazed_terracottamagenta_glazed_terracottalight_blue_glazed_terracottayellow_glazed_terracottalime_glazed_terracottapink_glazed_terracottagray_glazed_terracottalight_gray_glazed_terracottacyan_glazed_terracottapurple_glazed_terracottablue_glazed_terracottabrown_glazed_terracottagreen_glazed_terracottared_glazed_terracottablack_glazed_terracottawhite_concreteorange_concretemagenta_concretelight_blue_concreteyellow_concretelime_concretepink_concretegray_concretelight_gray_concretecyan_concretepurple_concreteblue_concretebrown_concretegreen_concretered_concreteblack_concretewhite_concrete_powderorange_concrete_powdermagenta_concrete_powderlight_blue_concrete_powderyellow_concrete_powderlime_concrete_powderpink_concrete_powdergray_concrete_powderlight_gray_concrete_powdercyan_concrete_powderpurple_concrete_powderblue_concrete_powderbrown_concrete_powdergreen_concrete_powderred_concrete_powderblack_concrete_powderkelpdried_kelp_block
+turtle_eggdead_tube_coral_blockdead_brain_coral_blockdead_bubble_coral_blockdead_fire_coral_blockdead_horn_coral_blocktube_coral_blockbrain_coral_blockbubble_coral_blockfire_coral_blockhorn_coral_blockdead_tube_coraldead_brain_coraldead_bubble_coraldead_fire_coraldead_horn_coral
+tube_coralbrain_coralbubble_coral
+fire_coral
+horn_coraldead_tube_coral_fandead_brain_coral_fandead_bubble_coral_fandead_fire_coral_fandead_horn_coral_fantube_coral_fanbrain_coral_fanbubble_coral_fanfire_coral_fanhorn_coral_fan
+sea_pickleblue_iceconduitbamboopolished_granite_stairssmooth_red_sandstone_stairsmossy_stone_brick_stairspolished_diorite_stairsmossy_cobblestone_stairsend_stone_brick_stairsstone_stairssmooth_sandstone_stairssmooth_quartz_stairsgranite_stairsandesite_stairsred_nether_brick_stairspolished_andesite_stairsdiorite_stairspolished_granite_slabsmooth_red_sandstone_slabmossy_stone_brick_slabpolished_diorite_slabmossy_cobblestone_slabend_stone_brick_slabsmooth_sandstone_slabsmooth_quartz_slabgranite_slabandesite_slabred_nether_brick_slabpolished_andesite_slabdiorite_slab
+brick_wallprismarine_wallred_sandstone_wallmossy_stone_brick_wallgranite_wallstone_brick_wallnether_brick_wallandesite_wallred_nether_brick_wallsandstone_wallend_stone_brick_walldiorite_wallscaffoldingloombarrelsmokerblast_furnacecartography_tablefletching_table
+grindstonelecternsmithing_tablestonecutterbelllanternsoul_lanterncampfiresoul_campfiresweet_berrieswarped_stemstripped_warped_stemwarped_hyphaestripped_warped_hyphaewarped_nyliumwarped_funguswarped_wart_blockwarped_rootsnether_sproutscrimson_stemstripped_crimson_stemcrimson_hyphaestripped_crimson_hyphaecrimson_nyliumcrimson_fungusshroomlightweeping_vinestwisting_vinescrimson_rootscrimson_plankswarped_plankscrimson_slabwarped_slabcrimson_pressure_platewarped_pressure_platecrimson_fencewarped_fencecrimson_trapdoorwarped_trapdoorcrimson_fence_gatewarped_fence_gatecrimson_stairswarped_stairscrimson_buttonwarped_buttoncrimson_doorwarped_doorcrimson_signwarped_signstructure_blockjigsaw	compostertargetbee_nestbeehivehoney_blockhoneycomb_blocknetherite_blockancient_debriscrying_obsidianrespawn_anchor	lodestone
+blackstoneblackstone_stairsblackstone_wallblackstone_slabpolished_blackstonepolished_blackstone_bricks"cracked_polished_blackstone_brickschiseled_polished_blackstonepolished_blackstone_brick_slab polished_blackstone_brick_stairspolished_blackstone_brick_wallgilded_blackstonepolished_blackstone_stairspolished_blackstone_slab"polished_blackstone_pressure_platepolished_blackstone_buttonpolished_blackstone_wallchiseled_nether_brickscracked_nether_bricksquartz_brickscandlewhite_candleorange_candlemagenta_candlelight_blue_candleyellow_candlelime_candlepink_candlegray_candlelight_gray_candlecyan_candlepurple_candleblue_candlebrown_candlegreen_candle
+red_candleblack_candleamethyst_blockbudding_amethystamethyst_clusterlarge_amethyst_budmedium_amethyst_budsmall_amethyst_budtuffcalcitetinted_glasspowder_snow_bucketsculk_sensoroxidized_copperweathered_copperexposed_coppercopper_block
+copper_oredeepslate_copper_oreoxidized_cut_copperweathered_cut_copperexposed_cut_copper
+cut_copperoxidized_cut_copper_stairsweathered_cut_copper_stairsexposed_cut_copper_stairscut_copper_stairsoxidized_cut_copper_slabweathered_cut_copper_slabexposed_cut_copper_slabcut_copper_slabwaxed_copper_blockwaxed_weathered_copperwaxed_exposed_copperwaxed_oxidized_copperwaxed_oxidized_cut_copperwaxed_weathered_cut_copperwaxed_exposed_cut_copperwaxed_cut_copper waxed_oxidized_cut_copper_stairs!waxed_weathered_cut_copper_stairswaxed_exposed_cut_copper_stairswaxed_cut_copper_stairswaxed_oxidized_cut_copper_slabwaxed_weathered_cut_copper_slabwaxed_exposed_cut_copper_slabwaxed_cut_copper_slablightning_rodpointed_dripstonedripstone_blockglow_berriesspore_blossomazaleaflowering_azaleamoss_carpet
+moss_blockbig_dripleafsmall_dripleafhanging_rootsrooted_dirt	deepslatecobbled_deepslatecobbled_deepslate_stairscobbled_deepslate_slabcobbled_deepslate_wallpolished_deepslatepolished_deepslate_stairspolished_deepslate_slabpolished_deepslate_walldeepslate_tilesdeepslate_tile_stairsdeepslate_tile_slabdeepslate_tile_walldeepslate_bricksdeepslate_brick_stairsdeepslate_brick_slabdeepslate_brick_wallchiseled_deepslatecracked_deepslate_brickscracked_deepslate_tilesinfested_deepslatesmooth_basaltraw_iron_blockraw_copper_blockraw_gold_block‚air      stone    granite   polished_granite   diorite   polished_diorite   andesite   polished_andesite   grass_block  dirt  
+ coarse_dirt   	podzol  
+cobblestone   
+oak_planks   spruce_planks   birch_planks   jungle_planks   acacia_planks   dark_oak_planks   oak_sapling   spruce_sapling   birch_sapling   jungle_sapling   acacia_sapling   dark_oak_sapling   bedrock  ! water "  lava 2	 sand  B red_sand  C gravel  D gold_ore  E deepslate_gold_ore  F iron_ore  G deepslate_iron_ore  H coal_ore  I  deepslate_coal_ore  J !nether_gold_ore  K "oak_logL #
+spruce_logO $	birch_logR %
+jungle_logU &
+acacia_logX 'dark_oak_log[ (stripped_spruce_log^ )stripped_birch_loga *stripped_jungle_logd +stripped_acacia_logg ,stripped_dark_oak_logj -stripped_oak_logm .oak_woodp /spruce_woods 0
+birch_woodv 1jungle_woody 2acacia_wood| 3dark_oak_wood 4stripped_oak_wood‚ 5stripped_spruce_wood… 6stripped_birch_woodˆ 7stripped_jungle_wood‹ 8stripped_acacia_wood 9stripped_dark_oak_wood‘ :
+oak_leaves” ;spruce_leaves¢ <birch_leaves° =jungle_leaves¾ >acacia_leavesÌ ?dark_oak_leavesÚ @azalea_leavesè Aflowering_azalea_leavesö Bsponge  „ C
+wet_sponge  … Dglass  †  E	lapis_ore  ‡ Fdeepslate_lapis_ore  ˆ Glapis_block  ‰ H	dispenser Š I	sandstone  – Jchiseled_sandstone  — Kcut_sandstone  ˜ L
+note_block	
+  ™ M	white_bed ¹  N
+orange_bed É  Omagenta_bed Ù  Plight_blue_bed é  Q
+yellow_bed ù  Rlime_bed ‰	  Spink_bed ™	  Tgray_bed ©	  Ulight_gray_bed ¹	  Vcyan_bed É	  W
+purple_bed Ù	  Xblue_bed é	  Y	brown_bed ù	  Z	green_bed ‰
+  [red_bed ™
+  \	black_bed ©
+  ]powered_rail
+ ¹
+  ^detector_rail
+ Ñ
+  _sticky_piston é
+ `cobweb  õ
+ agrass  ö
+  bfern  ÷
+  c	dead_bush  ø
+  dseagrass  ù
+ etall_seagrassú
+ episton ü
+ fpiston_head  ˆ   
+white_wool    gorange_wool  ¡ hmagenta_wool  ¢ ilight_blue_wool  £ jyellow_wool  ¤ k	lime_wool  ¥ l	pink_wool  ¦ m	gray_wool  § nlight_gray_wool  ¨ o	cyan_wool  © ppurple_wool  ª q	blue_wool  « r
+brown_wool  ¬ s
+green_wool  ­ tred_wool  ® u
+black_wool  ¯ vmoving_piston  °   	dandelion  ¼  wpoppy  ½  xblue_orchid  ¾  yallium  ¿  zazure_bluet  À  {	red_tulip  Á  |orange_tulip  Â  }white_tulip  Ã  ~
+pink_tulip  Ä  oxeye_daisy  Å  €
+cornflower  Æ  wither_rose  Ç  ‚lily_of_the_valley  È  ƒbrown_mushroom  É „red_mushroom  Ê  …
+gold_block  Ë †
+iron_block  Ì ‡bricks  Í ˆtntÎ ‰	bookshelf  Ğ Šmossy_cobblestone  Ñ ‹obsidian  Ò Œtorch  Ó 
+wall_torch Ô fire Ø  	soul_fire  Ø
+  spawner  Ù 
+oak_stairs  Ú  chest  ª  redstone_wire !" Â  ‘diamond_ore  Ò ’deepslate_diamond_ore  Ó “diamond_block  Ô ”crafting_table  Õ •wheat# Ö  –farmland$ Ş  —furnace% æ ˜oak_sign& î  ™spruce_sign&   š
+birch_sign& ®  ›acacia_sign& Î  œjungle_sign& î  dark_oak_sign&   oak_door'(
+  ®  Ÿladder î   rail) ö  ¡cobblestone_stairs  Š  ¢oak_wall_sign Ú  ™spruce_wall_sign â  šbirch_wall_sign ê  ›acacia_wall_sign ò  œjungle_wall_sign ú  dark_oak_wall_sign ‚  lever*
+ Š  £stone_pressure_plate
+¢  ¤	iron_door'(
+  ¤  ¥oak_pressure_plate
+ä  ¦spruce_pressure_plate
+æ  §birch_pressure_plate
+è  ¨jungle_pressure_plate
+ê  ©acacia_pressure_plate
+ì  ªdark_oak_pressure_plate
+î  «redstone_ore%ğ ¬deepslate_redstone_ore%ò ­redstone_torch% ô ®redstone_wall_torch%  ö ®stone_button*
+ ş  ¯snow+ –  °ice   ±
+snow_block  Ÿ ²cactus    ³clay  ° ´
+sugar_cane ±  µjukebox,Á ¶	oak_fenceÃ  ·pumpkin  ã ¸
+netherrack  ä ¹	soul_sand  å º	soul_soil  æ »basaltç ¼polished_basaltê ½
+soul_torch  í
+ ¾soul_wall_torch î
+ ¾	glowstone  ò¿nether_portal- ó  carved_pumpkin õ Àjack_o_lantern ùÁcake. ı  Ârepeater/0
+  „   Ãwhite_stained_glass  Ä   Äorange_stained_glass  Å   Åmagenta_stained_glass  Æ   Ælight_blue_stained_glass  Ç   Çyellow_stained_glass  È   Èlime_stained_glass  É   Épink_stained_glass  Ê   Êgray_stained_glass  Ë   Ëlight_gray_stained_glass  Ì   Ìcyan_stained_glass  Í   Ípurple_stained_glass  Î   Îblue_stained_glass  Ï   Ïbrown_stained_glass  Ğ   Ğgreen_stained_glass  Ñ   Ñred_stained_glass  Ò   Òblack_stained_glass  Ó   Óoak_trapdoor(
+ Ô   Ôspruce_trapdoor(
+ ”!  Õbirch_trapdoor(
+ Ô!  Öjungle_trapdoor(
+ ”"  ×acacia_trapdoor(
+ Ô"  Ødark_oak_trapdoor(
+ ”#  Ùstone_bricks  Ô# Úmossy_stone_bricks  Õ# Ûcracked_stone_bricks  Ö# Üchiseled_stone_bricks  ×# İinfested_stone  Ø# Şinfested_cobblestone  Ù# ßinfested_stone_bricks  Ú# àinfested_mossy_stone_bricks  Û# áinfested_cracked_stone_bricks  Ü# âinfested_chiseled_stone_bricks  İ# ãbrown_mushroom_block1      Ş# äred_mushroom_block1      $ åmushroom_stem1      Ş$ æ	iron_bars%  çchain¾%  è
+glass_paneÄ%  émelon  ä% êattached_pumpkin_stem å%  ëattached_melon_stem é%  ìpumpkin_stem# í%  ë
+melon_stem# õ%  ìvineı%  íglow_lichen1&  îoak_fence_gate2(
+ '  ïbrick_stairs  ½'  ğstone_brick_stairs  (  ñmycelium İ( òlily_pad  ß(  ónether_bricks  à( ônether_brick_fenceá(  õnether_brick_stairs  )  önether_wart3 Ñ)  ÷enchanting_table  Õ)  øbrewing_stand456Ö) ùcauldron  Ş)  úwater_cauldron7 ß)  úlava_cauldron  â) úpowder_snow_cauldron7 ã)  ú
+end_portal  æ)  end_portal_frame8 ç) û	end_stone  ï) ü
+dragon_egg  ğ) ıredstone_lamp%ñ) şcocoa9  ó)  ÿsandstone_stairs  ÿ)  €emerald_ore  Ï* deepslate_emerald_ore  Ğ* ‚ender_chest Ñ* ƒtripwire_hook:
+ Ù*  „tripwire:;
+é*  …emerald_block  é+ †spruce_stairs  ê+  ‡birch_stairs  º,  ˆjungle_stairs  Š-  ‰command_block< Ú- Šbeacon  æ-‹cobblestone_wall=>?@     ç-  Œmossy_cobblestone_wall=>?@     «0  
+flower_pot  ï2  potted_oak_sapling  ğ2  potted_spruce_sapling  ñ2  potted_birch_sapling  ò2  potted_jungle_sapling  ó2  potted_acacia_sapling  ô2  potted_dark_oak_sapling  õ2  potted_fern  ö2  potted_dandelion  ÷2  potted_poppy  ø2  potted_blue_orchid  ù2  potted_allium  ú2  potted_azure_bluet  û2  potted_red_tulip  ü2  potted_orange_tulip  ı2  potted_white_tulip  ş2  potted_pink_tulip  ÿ2  potted_oxeye_daisy  €3  potted_cornflower  3  potted_lily_of_the_valley  ‚3  potted_wither_rose  ƒ3  potted_red_mushroom  „3  potted_brown_mushroom  …3  potted_dead_bush  †3  potted_cactus  ‡3  carrots# ˆ3  potatoes# 3  
+oak_button*
+ ˜3  ‘spruce_button*
+ °3  ’birch_button*
+ È3  “jungle_button*
+ à3  ”acacia_button*
+ ø3  •dark_oak_button*
+ 4  –skeleton_skull& ¨4  —skeleton_wall_skull ¸4  —wither_skeleton_skull& ¼4  ˜wither_skeleton_wall_skull Ì4  ˜zombie_head& Ğ4  ™zombie_wall_head à4  ™player_head& ä4  šplayer_wall_head ô4  šcreeper_head& ø4  ›creeper_wall_head ˆ5  ›dragon_head& Œ5  œdragon_wall_head œ5  œanvil  5  chipped_anvil ¤5  damaged_anvil ¨5  Ÿtrapped_chest  ¬5   light_weighted_pressure_plate  Ä5  ¡heavy_weighted_pressure_plate  Ô5  ¢
+comparatorA
+  ä5  £daylight_detectorB  ô5  ¤redstone_block  ”6 ¥nether_quartz_ore  •6 ¦hopperCD  –6  §quartz_block   6 ¨chiseled_quartz_block  ¡6 ©quartz_pillar¢6 ªquartz_stairs  ¥6  «activator_rail
+ õ6  ¬dropper 7 ­white_terracotta  ™7 ®orange_terracotta  š7 ¯magenta_terracotta  ›7 °light_blue_terracotta  œ7 ±yellow_terracotta  7 ²lime_terracotta  7 ³pink_terracotta  Ÿ7 ´gray_terracotta   7 µlight_gray_terracotta  ¡7 ¶cyan_terracotta  ¢7 ·purple_terracotta  £7 ¸blue_terracotta  ¤7 ¹brown_terracotta  ¥7 ºgreen_terracotta  ¦7 »red_terracotta  §7 ¼black_terracotta  ¨7 ½white_stained_glass_pane©7  ¾orange_stained_glass_paneÉ7  ¿magenta_stained_glass_paneé7  Àlight_blue_stained_glass_pane‰8  Áyellow_stained_glass_pane©8  Âlime_stained_glass_paneÉ8  Ãpink_stained_glass_paneé8  Ägray_stained_glass_pane‰9  Ålight_gray_stained_glass_pane©9  Æcyan_stained_glass_paneÉ9  Çpurple_stained_glass_paneé9  Èblue_stained_glass_pane‰:  Ébrown_stained_glass_pane©:  Êgreen_stained_glass_paneÉ:  Ëred_stained_glass_paneé:  Ìblack_stained_glass_pane‰;  Íacacia_stairs  ©;  Îdark_oak_stairs  ù;  Ïslime_block  É< Ğbarrier  Ê<  ÑlightË< Òiron_trapdoor(
+ ë<  Ó
+prismarine  «= Ôprismarine_bricks  ¬= Õdark_prismarine  ­= Öprismarine_stairs  ®=  ×prismarine_brick_stairs  ş=  Ødark_prismarine_stairs  Î>  Ùprismarine_slabE?  Úprismarine_brick_slabE¤?  Ûdark_prismarine_slabEª?  Üsea_lantern  °?İ	hay_block±? Şwhite_carpet  ´?  ßorange_carpet  µ?  àmagenta_carpet  ¶?  álight_blue_carpet  ·?  âyellow_carpet  ¸?  ãlime_carpet  ¹?  äpink_carpet  º?  ågray_carpet  »?  ælight_gray_carpet  ¼?  çcyan_carpet  ½?  èpurple_carpet  ¾?  éblue_carpet  ¿?  êbrown_carpet  À?  ëgreen_carpet  Á?  ì
+red_carpet  Â?  íblack_carpet  Ã?  î
+terracotta  Ä? ï
+coal_block  Å? ğ
+packed_ice  Æ? ñ	sunflowerÇ?  òlilacÉ?  ó	rose_bushË?  ôpeonyÍ?  õ
+tall_grassÏ?  ö
+large_fernÑ?  ÷white_banner& Ó?  øorange_banner& ã?  ùmagenta_banner& ó?  úlight_blue_banner& ƒ@  ûyellow_banner& “@  ülime_banner& £@  ıpink_banner& ³@  şgray_banner& Ã@  ÿlight_gray_banner& Ó@  €cyan_banner& ã@  purple_banner& ó@  ‚blue_banner& ƒA  ƒbrown_banner& “A  „green_banner& £A  …
+red_banner& ³A  †black_banner& ÃA  ‡white_wall_banner ÓA  øorange_wall_banner ×A  ùmagenta_wall_banner ÛA  úlight_blue_wall_banner ßA  ûyellow_wall_banner ãA  ülime_wall_banner çA  ıpink_wall_banner ëA  şgray_wall_banner ïA  ÿlight_gray_wall_banner óA  €cyan_wall_banner ÷A  purple_wall_banner ûA  ‚blue_wall_banner ÿA  ƒbrown_wall_banner ƒB  „green_wall_banner ‡B  …red_wall_banner ‹B  †black_wall_banner B  ‡red_sandstone  “B ˆchiseled_red_sandstone  ”B ‰cut_red_sandstone  •B Šred_sandstone_stairs  –B  ‹oak_slabEæB  Œspruce_slabEìB  
+birch_slabEòB  jungle_slabEøB  acacia_slabEşB  dark_oak_slabE„C  ‘
+stone_slabEŠC  ’smooth_stone_slabEC  “sandstone_slabE–C  ”cut_sandstone_slabEœC  •petrified_oak_slabE¢C  –cobblestone_slabE¨C  —
+brick_slabE®C  ˜stone_brick_slabE´C  ™nether_brick_slabEºC  šquartz_slabEÀC  ›red_sandstone_slabEÆC  œcut_red_sandstone_slabEÌC  purpur_slabEÒC  smooth_stone  ØC Ÿsmooth_sandstone  ÙC  smooth_quartz  ÚC ¡smooth_red_sandstone  ÛC ¢spruce_fence_gate2(
+ ÜC  £birch_fence_gate2(
+ üC  ¤jungle_fence_gate2(
+ œD  ¥acacia_fence_gate2(
+ ¼D  ¦dark_oak_fence_gate2(
+ ÜD  §spruce_fenceüD  ¨birch_fenceœE  ©jungle_fence¼E  ªacacia_fenceÜE  «dark_oak_fenceüE  ¬spruce_door'(
+  œF  ­
+birch_door'(
+  ÜF  ®jungle_door'(
+  œG  ¯acacia_door'(
+  ÜG  °dark_oak_door'(
+  œH  ±end_rodÜH ²chorus_plant1âH ³chorus_flowerF ¢I ´purpur_block  ¨I µpurpur_pillar©I ¶purpur_stairs  ¬I  ·end_stone_bricks  üI ¸	beetroots3 ıI  ¹	dirt_path  J  ºend_gateway  ‚J repeating_command_block< ƒJ »chain_command_block< J ¼frosted_ice3 ›J  magma_block  ŸJ½nether_wart_block   J ¾red_nether_bricks  ¡J ¿
+bone_block¢J Àstructure_void  ¥J  Áobserver
+¦J Âshulker_box²J Ãwhite_shulker_box¸J Äorange_shulker_box¾J Åmagenta_shulker_boxÄJ Ælight_blue_shulker_boxÊJ Çyellow_shulker_boxĞJ Èlime_shulker_boxÖJ Épink_shulker_boxÜJ Êgray_shulker_boxâJ Ëlight_gray_shulker_boxèJ Ìcyan_shulker_boxîJ Ípurple_shulker_boxôJ Îblue_shulker_boxúJ Ïbrown_shulker_box€K Ğgreen_shulker_box†K Ñred_shulker_boxŒK Òblack_shulker_box’K Ówhite_glazed_terracotta ˜K Ôorange_glazed_terracotta œK Õmagenta_glazed_terracotta  K Ölight_blue_glazed_terracotta ¤K ×yellow_glazed_terracotta ¨K Ølime_glazed_terracotta ¬K Ùpink_glazed_terracotta °K Úgray_glazed_terracotta ´K Ûlight_gray_glazed_terracotta ¸K Ücyan_glazed_terracotta ¼K İpurple_glazed_terracotta ÀK Şblue_glazed_terracotta ÄK ßbrown_glazed_terracotta ÈK àgreen_glazed_terracotta ÌK áred_glazed_terracotta ĞK âblack_glazed_terracotta ÔK ãwhite_concrete  ØK äorange_concrete  ÙK åmagenta_concrete  ÚK ælight_blue_concrete  ÛK çyellow_concrete  ÜK èlime_concrete  İK épink_concrete  ŞK êgray_concrete  ßK ëlight_gray_concrete  àK ìcyan_concrete  áK ípurple_concrete  âK îblue_concrete  ãK ïbrown_concrete  äK ğgreen_concrete  åK ñred_concrete  æK òblack_concrete  çK ówhite_concrete_powder  èK ôorange_concrete_powder  éK õmagenta_concrete_powder  êK ölight_blue_concrete_powder  ëK ÷yellow_concrete_powder  ìK ølime_concrete_powder  íK ùpink_concrete_powder  îK úgray_concrete_powder  ïK ûlight_gray_concrete_powder  ğK ücyan_concrete_powder  ñK ıpurple_concrete_powder  òK şblue_concrete_powder  óK ÿbrown_concrete_powder  ôK €green_concrete_powder  õK red_concrete_powder  öK ‚black_concrete_powder  ÷K ƒkelpG øK „
+kelp_plant  ’L „dried_kelp_block  “L …
+turtle_eggHI  ”L  †dead_tube_coral_block   L ‡dead_brain_coral_block  ¡L ˆdead_bubble_coral_block  ¢L ‰dead_fire_coral_block  £L Šdead_horn_coral_block  ¤L ‹tube_coral_block  ¥L Œbrain_coral_block  ¦L bubble_coral_block  §L fire_coral_block  ¨L horn_coral_block  ©L dead_tube_coral ªL ‘dead_brain_coral ¬L ’dead_bubble_coral ®L “dead_fire_coral °L ”dead_horn_coral ²L •
+tube_coral ´L –brain_coral ¶L —bubble_coral ¸L ˜
+fire_coral ºL ™
+horn_coral ¼L šdead_tube_coral_fan ¾L ›dead_brain_coral_fan ÀL œdead_bubble_coral_fan ÂL dead_fire_coral_fan ÄL dead_horn_coral_fan ÆL Ÿtube_coral_fan ÈL  brain_coral_fan ÊL ¡bubble_coral_fan ÌL ¢fire_coral_fan ÎL £horn_coral_fan ĞL ¤dead_tube_coral_wall_fan  ÒL ›dead_brain_coral_wall_fan  ÚL œdead_bubble_coral_wall_fan  âL dead_fire_coral_wall_fan  êL dead_horn_coral_wall_fan  òL Ÿtube_coral_wall_fan  úL  brain_coral_wall_fan  ‚M ¡bubble_coral_wall_fan  ŠM ¢fire_coral_wall_fan  ’M £horn_coral_wall_fan  šM ¤
+sea_pickleJ  ¢M¥blue_ice  ªM ¦conduit «M§bamboo_sapling  ­M  ¨bambooKL   ®M  ¨potted_bamboo  ºM  void_air  »M   cave_air  ¼M   bubble_columnM ½M  polished_granite_stairs  ¿M  ©smooth_red_sandstone_stairs  N  ªmossy_stone_brick_stairs  ßN  «polished_diorite_stairs  ¯O  ¬mossy_cobblestone_stairs  ÿO  ­end_stone_brick_stairs  ÏP  ®stone_stairs  ŸQ  ¯smooth_sandstone_stairs  ïQ  °smooth_quartz_stairs  ¿R  ±granite_stairs  S  ²andesite_stairs  ßS  ³red_nether_brick_stairs  ¯T  ´polished_andesite_stairs  ÿT  µdiorite_stairs  ÏU  ¶polished_granite_slabEŸV  ·smooth_red_sandstone_slabE¥V  ¸mossy_stone_brick_slabE«V  ¹polished_diorite_slabE±V  ºmossy_cobblestone_slabE·V  »end_stone_brick_slabE½V  ¼smooth_sandstone_slabEÃV  ½smooth_quartz_slabEÉV  ¾granite_slabEÏV  ¿andesite_slabEÕV  Àred_nether_brick_slabEÛV  Ápolished_andesite_slabEáV  Âdiorite_slabEçV  Ã
+brick_wall=>?@     íV  Äprismarine_wall=>?@     ±Y  Åred_sandstone_wall=>?@     õ[  Æmossy_stone_brick_wall=>?@     ¹^  Çgranite_wall=>?@     ı`  Èstone_brick_wall=>?@     Ác  Énether_brick_wall=>?@     …f  Êandesite_wall=>?@     Éh  Ëred_nether_brick_wall=>?@     k  Ìsandstone_wall=>?@     Ñm  Íend_stone_brick_wall=>?@     •p  Îdiorite_wall=>?@     Ùr  ÏscaffoldingNOu  Ğloom ½u Ñbarrel( Áu Òsmoker% Íu Óblast_furnace% Õu Ôcartography_table  İu Õfletching_table  Şu Ö
+grindstone* ßu  ×lecternP
+ ëu  Øsmithing_table  ûu Ùstonecutter üu  ÚbellQ
+  €v  ÛlanternR v Üsoul_lanternR¤v
+ İcampfire%S  ¨v Şsoul_campfire%S  Èv
+ ßsweet_berry_bush3 èv  àwarped_stemìv ástripped_warped_stemïv âwarped_hyphaeòv ãstripped_warped_hyphaeõv äwarped_nylium  øv åwarped_fungus  ùv  æwarped_wart_block  úv çwarped_roots  ûv  ènether_sprouts  üv  écrimson_stemıv êstripped_crimson_stem€w ëcrimson_hyphaeƒw ìstripped_crimson_hyphae†w ícrimson_nylium  ‰w îcrimson_fungus  Šw  ïshroomlight  ‹wğweeping_vinesG Œw  ñweeping_vines_plant  ¦w  ñtwisting_vinesG §w  òtwisting_vines_plant  Áw  òcrimson_roots  Âw  ócrimson_planks  Ãw ôwarped_planks  Äw õcrimson_slabEÅw  öwarped_slabEËw  ÷crimson_pressure_plate
+Ñw  øwarped_pressure_plate
+Ów  ùcrimson_fenceÕw  úwarped_fenceõw  ûcrimson_trapdoor(
+ •x  üwarped_trapdoor(
+ Õx  ıcrimson_fence_gate2(
+ •y  şwarped_fence_gate2(
+ µy  ÿcrimson_stairs  Õy  €warped_stairs  ¥z  crimson_button*
+ õz  ‚warped_button*
+ {  ƒcrimson_door'(
+  ¥{  „warped_door'(
+  å{  …crimson_sign& ¥|  †warped_sign& Å|  ‡crimson_wall_sign å|  †warped_wall_sign í|  ‡structure_blockTõ| ˆjigsawU
+ù| ‰	composterV …}  Štarget  } ‹bee_nestW  } ŒbeehiveW  ¶} honey_block  Î} honeycomb_block  Ï} netherite_block  Ğ} ancient_debris  Ñ} ‘crying_obsidian  Ò}
+’respawn_anchorX Ó} “potted_crimson_fungus  Ø}  potted_warped_fungus  Ù}  potted_crimson_roots  Ú}  potted_warped_roots  Û}  	lodestone  Ü} ”
+blackstone  İ} •blackstone_stairs  Ş}  –blackstone_wall=>?@     ®~  —blackstone_slabEò€  ˜polished_blackstone  ø€ ™polished_blackstone_bricks  ù€ š"cracked_polished_blackstone_bricks  ú€ ›chiseled_polished_blackstone  û€ œpolished_blackstone_brick_slabEü€   polished_blackstone_brick_stairs  ‚  polished_blackstone_brick_wall=>?@     Ò  Ÿgilded_blackstone  –„  polished_blackstone_stairs  —„  ¡polished_blackstone_slabEç„  ¢"polished_blackstone_pressure_plate
+í„  £polished_blackstone_button*
+ ï„  ¤polished_blackstone_wall=>?@     ‡…  ¥chiseled_nether_bricks  Ë‡ ¦cracked_nether_bricks  Ì‡ §quartz_bricks  Í‡ ¨candleY% Î‡  ©white_candleY% Ş‡  ªorange_candleY% î‡  «magenta_candleY% ş‡  ¬light_blue_candleY% ˆ  ­yellow_candleY% ˆ  ®lime_candleY% ®ˆ  ¯pink_candleY% ¾ˆ  °gray_candleY% Îˆ  ±light_gray_candleY% Şˆ  ²cyan_candleY% îˆ  ³purple_candleY% şˆ  ´blue_candleY% ‰  µbrown_candleY% ‰  ¶green_candleY% ®‰  ·
+red_candleY% ¾‰  ¸black_candleY% Î‰  ¹candle_cake%Ş‰  Âwhite_candle_cake%à‰  Âorange_candle_cake%â‰  Âmagenta_candle_cake%ä‰  Âlight_blue_candle_cake%æ‰  Âyellow_candle_cake%è‰  Âlime_candle_cake%ê‰  Âpink_candle_cake%ì‰  Âgray_candle_cake%î‰  Âlight_gray_candle_cake%ğ‰  Âcyan_candle_cake%ò‰  Âpurple_candle_cake%ô‰  Âblue_candle_cake%ö‰  Âbrown_candle_cake%ø‰  Âgreen_candle_cake%ú‰  Âred_candle_cake%ü‰  Âblack_candle_cake%ş‰  Âamethyst_block  €Š ºbudding_amethyst  Š »amethyst_cluster‚Š ¼large_amethyst_budŠ ½medium_amethyst_budšŠ ¾small_amethyst_bud¦Š ¿tuff  ²Š Àcalcite  ³Š Átinted_glass  ´Š Âpowder_snow  µŠ  Ãsculk_sensor Z  ¶Š Äoxidized_copper  –‹ Åweathered_copper  —‹ Æexposed_copper  ˜‹ Çcopper_block  ™‹ È
+copper_ore  š‹ Édeepslate_copper_ore  ›‹ Êoxidized_cut_copper  œ‹ Ëweathered_cut_copper  ‹ Ìexposed_cut_copper  ‹ Í
+cut_copper  Ÿ‹ Îoxidized_cut_copper_stairs   ‹  Ïweathered_cut_copper_stairs  ğ‹  Ğexposed_cut_copper_stairs  ÀŒ  Ñcut_copper_stairs    Òoxidized_cut_copper_slabEà  Óweathered_cut_copper_slabEæ  Ôexposed_cut_copper_slabEì  Õcut_copper_slabEò  Öwaxed_copper_block  ø ×waxed_weathered_copper  ù Øwaxed_exposed_copper  ú Ùwaxed_oxidized_copper  û Úwaxed_oxidized_cut_copper  ü Ûwaxed_weathered_cut_copper  ı Üwaxed_exposed_cut_copper  ş İwaxed_cut_copper  ÿ Ş waxed_oxidized_cut_copper_stairs  €  ß!waxed_weathered_cut_copper_stairs  Ğ  àwaxed_exposed_cut_copper_stairs     áwaxed_cut_copper_stairs  ğ  âwaxed_oxidized_cut_copper_slabEÀ  ãwaxed_weathered_cut_copper_slabEÆ  äwaxed_exposed_cut_copper_slabEÌ  åwaxed_cut_copper_slabEÒ  ælightning_rod
+Ø  çpointed_dripstone[\ ğ  èdripstone_block  „‘ é
+cave_vinesG] …‘  êcave_vines_plant]¹‘  êspore_blossom  »‘  ëazalea  ¼‘  ìflowering_azalea  ½‘  ímoss_carpet  ¾‘  î
+moss_block  ¿‘ ïbig_dripleaf^  À‘  ğbig_dripleaf_stem à‘  ğsmall_dripleaf è‘  ñhanging_rootsø‘  òrooted_dirt  ú‘ ó	deepslateû‘ ôcobbled_deepslate  ş‘ õcobbled_deepslate_stairs  ÿ‘  öcobbled_deepslate_slabEÏ’  ÷cobbled_deepslate_wall=>?@     Õ’  øpolished_deepslate  ™• ùpolished_deepslate_stairs  š•  úpolished_deepslate_slabEê•  ûpolished_deepslate_wall=>?@     ğ•  üdeepslate_tiles  ´˜ ıdeepslate_tile_stairs  µ˜  şdeepslate_tile_slabE…™  ÿdeepslate_tile_wall=>?@     ‹™  €deepslate_bricks  Ï› deepslate_brick_stairs  Ğ›  ‚deepslate_brick_slabE œ  ƒdeepslate_brick_wall=>?@     ¦œ  „chiseled_deepslate  ê …cracked_deepslate_bricks  ë †cracked_deepslate_tiles  ì ‡infested_deepslateí ˆsmooth_basalt  ğ ‰raw_iron_block  ñ Šraw_copper_block  ò ‹raw_gold_block  ó Œpotted_azalea_bush  ô  potted_flowering_azalea_bush  õ  

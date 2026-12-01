@@ -3,3 +3,13 @@ allow-unwrap-in-tests = true
 allow-expect-in-tests = true
 allow-indexing-slicing-in-tests = true
 allow-panic-in-tests = true
+
+# Float geometry types cannot overflow or panic on arithmetic; integer arithmetic stays checked.
+arithmetic-side-effects-allowed = [
+    "gpui::Pixels",
+    "gpui::ScaledPixels",
+    "glam::Vec2",
+    "glam::Vec3",
+    "glam::Vec4",
+    "glam::Mat4",
+]

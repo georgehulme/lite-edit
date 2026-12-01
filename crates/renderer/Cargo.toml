@@ -6,9 +6,21 @@ edition.workspace = true
 [dependencies]
 glam = "0.34"
 glow = "0.18"
+mesher = { version = "0.1.0", path = "../mesher" }
+num-traits = "0.2"
 
 [lints]
 workspace = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
 khronos-egl = { version = "6", features = ["dynamic"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_OpenGL", "Win32_UI_WindowsAndMessaging", "Win32_System_LibraryLoader"] }
+
+[dev-dependencies]
+assets = { path = "../assets" }
+blockdata = { path = "../blockdata" }
+image = { version = "0.25", default-features = false, features = ["png"] }
+schematic = { path = "../schematic" }
+shaderpack = { path = "../shaderpack" }

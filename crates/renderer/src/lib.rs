@@ -10,11 +10,14 @@
 //!
 //! # Contexts per OS
 //!
-//! - **Linux** (implemented): libEGL loaded at runtime. Tries the Mesa surfaceless platform,
-//!   then each EGL device (NVIDIA's proprietary driver), and prefers hardware over software.
-//! - **macOS** (not yet): CGL can create a 4.1 core context without a surface.
-//! - **Windows** (not yet): WGL needs a window, so a hidden one, then
-//!   `wglCreateContextAttribsARB` for a core context.
+//! - **Linux**: libEGL loaded at runtime. Tries the Mesa surfaceless platform, then each EGL
+//!   device (NVIDIA's proprietary driver), and prefers hardware over software.
+//! - **macOS**: CGL creates a 4.1 core context without a surface, hardware first, then Apple's
+//!   software renderer.
+//! - **Windows**: WGL needs a window, so a hidden 1×1 one; a throwaway legacy context finds
+//!   `wglCreateContextAttribsARB`, which creates a 4.6 (else 4.1) core context.
+//!
+//! macOS and Windows are type-checked by cross-compilation but not yet run on real machines.
 //!
 //! # Measured cost (viewport spike)
 //!
@@ -30,11 +33,22 @@
 //! the last frame exceeded the refresh budget, then render one full-resolution frame when
 //! motion stops. Reproduce with `cargo run --release -p renderer --example readback_bench`.
 
+mod camera;
 mod context;
 mod scene;
 mod target;
 mod thread;
 mod timer;
+mod world;
 
+pub use camera::{Camera, Projection, StandardView};
 pub use context::ContextInfo;
-pub use thread::{Frame, FrameRequest, FrameStats, RenderEvent, RenderThread, RendererInfo};
+pub use scene::{bounds as test_scene_bounds, orbit_camera as test_scene_orbit};
+pub use thread::{
+    Frame, FrameRequest, FrameStats, RenderEvent, RenderOptions, RenderThread, RendererInfo,
+};
+pub use world::{AtlasLevel, SectionKey, SectionUpload};
+
+fn to_f32(value: i32) -> f32 {
+    num_traits::ToPrimitive::to_f32(&value).unwrap_or_default()
+}

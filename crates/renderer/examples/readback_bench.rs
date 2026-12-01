@@ -17,9 +17,10 @@ const CLEAR_BGRA: [u8; 4] = [180, 205, 217, 255];
 
 fn main() -> Result<(), String> {
     let (sender, frames) = mpsc::channel();
-    let (renderer, info) = RenderThread::spawn(move |event| {
-        let _ = sender.send(event);
-    })?;
+    let (renderer, info) =
+        RenderThread::spawn(renderer::RenderOptions { test_scene: true }, move |event| {
+            let _ = sender.send(event);
+        })?;
     println!("renderer: {}", info.context);
     println!("scene:    {} instanced cubes", info.cube_count);
     if info.context.is_software() {
@@ -35,7 +36,8 @@ fn main() -> Result<(), String> {
                 sequence,
                 width,
                 height,
-                time: seconds(index),
+                camera: renderer::test_scene_orbit(seconds(index)),
+                clear_color: [0.851, 0.804, 0.706, 1.0],
             };
             let started = Instant::now();
             if !renderer.request(request) {

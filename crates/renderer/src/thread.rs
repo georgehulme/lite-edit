@@ -1,13 +1,18 @@
-//! The render thread: owns the GL context and turns frame requests into BGRA frames.
+//! The render thread: owns the GL context, holds the scene on the GPU, and turns frame requests
+//! into BGRA frames.
 
-use std::sync::mpsc;
+use std::sync::mpsc::{self, TryRecvError};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
+use glow::HasContext;
+
+use crate::camera::Camera;
 use crate::context::{ContextInfo, HeadlessContext};
 use crate::scene::Scene;
 use crate::target::Target;
 use crate::timer::GpuTimer;
+use crate::world::{AtlasLevel, SectionKey, SectionUpload, World};
 
 /// Asks the render thread for one frame.
 #[derive(Clone, Copy, Debug)]
@@ -16,8 +21,9 @@ pub struct FrameRequest {
     pub sequence: u64,
     pub width: u32,
     pub height: u32,
-    /// Scene time in seconds; drives the test camera.
-    pub time: f32,
+    pub camera: Camera,
+    /// Linear RGBA background behind the scene (the theme's plate paper).
+    pub clear_color: [f32; 4],
 }
 
 /// A rendered frame: tightly packed BGRA rows, top row first.
@@ -47,8 +53,18 @@ pub enum RenderEvent {
     Failed(String),
 }
 
+#[derive(Clone, Copy, Debug, Default)]
+pub struct RenderOptions {
+    /// Draw the synthetic test terrain (development and benchmarks).
+    pub test_scene: bool,
+}
+
 enum Command {
     Render(FrameRequest),
+    SetAtlas(Vec<AtlasLevel>),
+    Upload(Vec<SectionUpload>),
+    Remove(Vec<SectionKey>),
+    Clear,
     Shutdown,
 }
 
@@ -66,7 +82,7 @@ pub struct RenderThread {
 }
 
 impl RenderThread {
-    /// Starts the render thread and waits until its GL context and scene are ready.
+    /// Starts the render thread and waits until its GL context is ready.
     ///
     /// `on_event` runs on the render thread for every finished frame or failure.
     ///
@@ -74,13 +90,14 @@ impl RenderThread {
     ///
     /// Fails when the thread cannot start or no suitable GL context can be created.
     pub fn spawn(
+        options: RenderOptions,
         on_event: impl FnMut(RenderEvent) + Send + 'static,
     ) -> Result<(Self, RendererInfo), String> {
         let (commands, receiver) = mpsc::channel();
         let (ready_sender, ready) = mpsc::channel();
         let handle = thread::Builder::new()
             .name("lite-edit-render".to_owned())
-            .spawn(move || run(&receiver, &ready_sender, on_event))
+            .spawn(move || run(options, &receiver, &ready_sender, on_event))
             .map_err(|error| format!("could not start the render thread: {error}"))?;
 
         let started = ready
@@ -106,7 +123,34 @@ impl RenderThread {
     /// Returns `false` if the render thread has stopped.
     #[must_use]
     pub fn request(&self, request: FrameRequest) -> bool {
-        self.commands.send(Command::Render(request)).is_ok()
+        self.send(Command::Render(request))
+    }
+
+    /// Replaces the block atlas (mip 0 first).
+    #[must_use]
+    pub fn set_atlas(&self, levels: Vec<AtlasLevel>) -> bool {
+        self.send(Command::SetAtlas(levels))
+    }
+
+    /// Uploads meshed sections, replacing any with the same key.
+    #[must_use]
+    pub fn upload(&self, sections: Vec<SectionUpload>) -> bool {
+        self.send(Command::Upload(sections))
+    }
+
+    #[must_use]
+    pub fn remove(&self, keys: Vec<SectionKey>) -> bool {
+        self.send(Command::Remove(keys))
+    }
+
+    /// Removes every section.
+    #[must_use]
+    pub fn clear(&self) -> bool {
+        self.send(Command::Clear)
+    }
+
+    fn send(&self, command: Command) -> bool {
+        self.commands.send(command).is_ok()
     }
 }
 
@@ -120,6 +164,7 @@ impl Drop for RenderThread {
 }
 
 fn run(
+    options: RenderOptions,
     commands: &mpsc::Receiver<Command>,
     ready: &mpsc::Sender<Result<RendererInfo, String>>,
     mut on_event: impl FnMut(RenderEvent),
@@ -132,8 +177,19 @@ fn run(
         }
     };
     let gl = context.gl();
-    let scene = match Scene::new(gl) {
-        Ok(scene) => scene,
+    let scene = if options.test_scene {
+        match Scene::new(gl) {
+            Ok(scene) => Some(scene),
+            Err(error) => {
+                let _ = ready.send(Err(error));
+                return;
+            }
+        }
+    } else {
+        None
+    };
+    let mut world = match World::new(gl) {
+        Ok(world) => world,
         Err(error) => {
             let _ = ready.send(Err(error));
             return;
@@ -141,49 +197,92 @@ fn run(
     };
     let info = RendererInfo {
         context: context.info().clone(),
-        cube_count: scene.cube_count(),
+        cube_count: scene.as_ref().map_or(0, Scene::cube_count),
     };
-    if ready.send(Ok(info)).is_err() {
-        scene.delete(gl);
-        return;
-    }
-
-    let timer = GpuTimer::new(gl);
-    let mut target: Option<Target> = None;
-    while let Some(request) = next_request(commands) {
-        match render(gl, &scene, timer.as_ref(), &mut target, request) {
-            Ok(frame) => on_event(RenderEvent::Frame(frame)),
-            Err(error) => on_event(RenderEvent::Failed(error)),
+    if ready.send(Ok(info)).is_ok() {
+        let timer = GpuTimer::new(gl);
+        let mut target: Option<Target> = None;
+        let mut failures = Vec::new();
+        while let Some(request) = next_frame(commands, |command| {
+            if let Err(error) = apply(&mut world, gl, command) {
+                failures.push(error);
+            }
+        }) {
+            for error in std::mem::take(&mut failures) {
+                on_event(RenderEvent::Failed(error));
+            }
+            let drawn = render(
+                gl,
+                scene.as_ref(),
+                &world,
+                timer.as_ref(),
+                &mut target,
+                request,
+            );
+            match drawn {
+                Ok(frame) => on_event(RenderEvent::Frame(frame)),
+                Err(error) => on_event(RenderEvent::Failed(error)),
+            }
+        }
+        if let Some(target) = target {
+            target.delete(gl);
+        }
+        if let Some(timer) = timer {
+            timer.delete(gl);
         }
     }
-
-    if let Some(target) = target {
-        target.delete(gl);
+    world.delete(gl);
+    if let Some(scene) = scene {
+        scene.delete(gl);
     }
-    if let Some(timer) = timer {
-        timer.delete(gl);
-    }
-    scene.delete(gl);
 }
 
-/// Blocks for the next request, then skips any older requests already queued behind it.
-fn next_request(commands: &mpsc::Receiver<Command>) -> Option<FrameRequest> {
-    let mut latest = match commands.recv().ok()? {
-        Command::Render(request) => request,
-        Command::Shutdown => return None,
-    };
-    while let Ok(command) = commands.try_recv() {
+/// Applies one data command to the GPU scene.
+fn apply(world: &mut World, gl: &glow::Context, command: Command) -> Result<(), String> {
+    match command {
+        Command::SetAtlas(levels) => world.set_atlas(gl, &levels),
+        Command::Upload(sections) => world.upload(gl, sections),
+        Command::Remove(keys) => {
+            world.remove(gl, &keys);
+            Ok(())
+        }
+        Command::Clear => {
+            world.clear(gl);
+            Ok(())
+        }
+        Command::Render(_) | Command::Shutdown => Ok(()),
+    }
+}
+
+/// Applies data commands in arrival order and returns the newest frame request once the queue
+/// is drained. Older frame requests are skipped. `None` means shut down.
+fn next_frame(
+    commands: &mpsc::Receiver<Command>,
+    mut apply: impl FnMut(Command),
+) -> Option<FrameRequest> {
+    let mut latest = None;
+    loop {
+        let command = if latest.is_none() {
+            commands.recv().ok()?
+        } else {
+            match commands.try_recv() {
+                Ok(command) => command,
+                Err(TryRecvError::Empty) => return latest,
+                Err(TryRecvError::Disconnected) => return None,
+            }
+        };
         match command {
-            Command::Render(request) => latest = request,
+            Command::Render(request) => latest = Some(request),
             Command::Shutdown => return None,
+            data => apply(data),
         }
     }
-    Some(latest)
 }
 
 fn render(
     gl: &glow::Context,
-    scene: &Scene,
+    scene: Option<&Scene>,
+    world: &World,
     timer: Option<&GpuTimer>,
     target: &mut Option<Target>,
     request: FrameRequest,
@@ -204,7 +303,19 @@ fn render(
     if let Some(timer) = timer {
         timer.begin(gl);
     }
-    scene.draw(gl, aspect(request.width, request.height), request.time);
+    let [red, green, blue, alpha] = request.clear_color;
+    // SAFETY: clears the bound framebuffer on the current context.
+    unsafe {
+        gl.clear_color(red, green, blue, alpha);
+        gl.clear(glow::COLOR_BUFFER_BIT | glow::DEPTH_BUFFER_BIT);
+    }
+    let view_projection = request
+        .camera
+        .view_projection(aspect(request.width, request.height));
+    if let Some(scene) = scene {
+        scene.draw(gl, view_projection);
+    }
+    world.draw(gl, view_projection, request.camera.eye());
     if timer.is_some() {
         GpuTimer::end(gl);
     }
@@ -240,7 +351,8 @@ mod tests {
             sequence,
             width: 1,
             height: 1,
-            time: 0.0,
+            camera: Camera::default(),
+            clear_color: [0.0; 4],
         })
     }
 
@@ -250,10 +362,25 @@ mod tests {
         for sequence in 1..=3 {
             sender.send(render(sequence)).unwrap();
         }
-        assert_eq!(next_request(&receiver).map(|r| r.sequence), Some(3));
+        assert_eq!(next_frame(&receiver, |_| ()).map(|r| r.sequence), Some(3));
 
         sender.send(render(4)).unwrap();
-        assert_eq!(next_request(&receiver).map(|r| r.sequence), Some(4));
+        assert_eq!(next_frame(&receiver, |_| ()).map(|r| r.sequence), Some(4));
+    }
+
+    #[test]
+    fn data_commands_apply_in_order_without_being_skipped() {
+        let (sender, receiver) = mpsc::channel();
+        sender.send(Command::Clear).unwrap();
+        sender.send(render(1)).unwrap();
+        sender.send(Command::Remove(Vec::new())).unwrap();
+        sender.send(render(2)).unwrap();
+        let mut applied = 0;
+        assert_eq!(
+            next_frame(&receiver, |_| applied += 1).map(|r| r.sequence),
+            Some(2)
+        );
+        assert_eq!(applied, 2);
     }
 
     #[test]
@@ -262,13 +389,13 @@ mod tests {
         sender.send(render(1)).unwrap();
         sender.send(Command::Shutdown).unwrap();
         sender.send(render(2)).unwrap();
-        assert!(next_request(&receiver).is_none());
+        assert!(next_frame(&receiver, |_| ()).is_none());
     }
 
     #[test]
     fn closed_channel_stops_the_thread() {
         let (sender, receiver) = mpsc::channel::<Command>();
         drop(sender);
-        assert!(next_request(&receiver).is_none());
+        assert!(next_frame(&receiver, |_| ()).is_none());
     }
 }

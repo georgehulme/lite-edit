@@ -1,8 +1,7 @@
 //! A synthetic test scene: a field of instanced cubes. Stands in for meshed schematics until the
 //! mesher exists, so the viewport path can be exercised and measured.
 
-use glam::Vec3;
-use glam::camera::rh::{proj::opengl, view};
+use glam::{Mat4, Vec3};
 use glow::HasContext;
 
 const VERTEX_SHADER: &str = r"#version 410 core
@@ -88,7 +87,7 @@ impl Scene {
         let offsets = terrain();
         let instances = i32::try_from(offsets.len().checked_div(3).unwrap_or(0))
             .map_err(|_| "too many test cubes".to_owned())?;
-        let program = link_program(gl)?;
+        let program = link(gl, VERTEX_SHADER, FRAGMENT_SHADER)?;
 
         // SAFETY: object creation and uploads on the current context, from slices that live
         // for the duration of each call.
@@ -130,26 +129,11 @@ impl Scene {
         self.instances
     }
 
-    /// Draws the scene into the bound framebuffer, orbiting the camera with `time` (seconds).
-    pub fn draw(&self, gl: &glow::Context, aspect: f32, time: f32) {
-        let half = f32::from(FIELD) * 0.5;
-        let centre = Vec3::new(half, f32::from(MAX_HEIGHT) * 0.4, half);
-        let radius = f32::from(FIELD) * 0.95;
-        let angle = time * 0.4;
-        let eye = Vec3::new(
-            radius.mul_add(angle.cos(), centre.x),
-            radius.mul_add(0.55, centre.y),
-            radius.mul_add(angle.sin(), centre.z),
-        );
-        let view = view::look_at_mat4(eye, centre, Vec3::Y);
-        let projection = opengl::perspective(45_f32.to_radians(), aspect, 0.5, 600.0);
-        let view_projection = projection.mul_mat4(&view);
-
+    /// Draws the scene into the bound framebuffer.
+    pub fn draw(&self, gl: &glow::Context, view_projection: Mat4) {
         // SAFETY: draws with objects owned by this scene on the current context.
         unsafe {
             gl.enable(glow::DEPTH_TEST);
-            gl.clear_color(0.851, 0.804, 0.706, 1.0);
-            gl.clear(glow::COLOR_BUFFER_BIT | glow::DEPTH_BUFFER_BIT);
             gl.use_program(Some(self.program));
             gl.uniform_matrix_4_f32_slice(
                 self.view_projection.as_ref(),
@@ -195,15 +179,16 @@ fn terrain() -> Vec<f32> {
     offsets
 }
 
-fn link_program(gl: &glow::Context) -> Result<glow::Program, String> {
+/// Compiles and links a vertex + fragment program, returning the driver's log on failure.
+pub fn link(gl: &glow::Context, vertex: &str, fragment: &str) -> Result<glow::Program, String> {
     // SAFETY: compiles and links shaders on the current context; intermediate shader objects
     // are deleted on every path.
     unsafe {
         let program = gl.create_program()?;
         let mut shaders = Vec::new();
         for (kind, source) in [
-            (glow::VERTEX_SHADER, VERTEX_SHADER),
-            (glow::FRAGMENT_SHADER, FRAGMENT_SHADER),
+            (glow::VERTEX_SHADER, vertex),
+            (glow::FRAGMENT_SHADER, fragment),
         ] {
             let shader = gl.create_shader(kind)?;
             gl.shader_source(shader, source);
@@ -215,7 +200,7 @@ fn link_program(gl: &glow::Context) -> Result<glow::Program, String> {
                     gl.delete_shader(shader);
                 }
                 gl.delete_program(program);
-                return Err(format!("test shader failed to compile: {log}"));
+                return Err(format!("shader failed to compile: {log}"));
             }
             gl.attach_shader(program, shader);
             shaders.push(shader);
@@ -228,7 +213,7 @@ fn link_program(gl: &glow::Context) -> Result<glow::Program, String> {
         if !gl.get_program_link_status(program) {
             let log = gl.get_program_info_log(program);
             gl.delete_program(program);
-            return Err(format!("test shader failed to link: {log}"));
+            return Err(format!("shader failed to link: {log}"));
         }
         Ok(program)
     }
@@ -240,4 +225,23 @@ const fn f32_bytes(values: &[f32]) -> &[u8] {
     unsafe {
         std::slice::from_raw_parts(values.as_ptr().cast::<u8>(), std::mem::size_of_val(values))
     }
+}
+
+/// World-space bounds of the test terrain, for framing the camera.
+#[must_use]
+pub fn bounds() -> (Vec3, Vec3) {
+    (
+        Vec3::ZERO,
+        Vec3::new(f32::from(FIELD), f32::from(MAX_HEIGHT), f32::from(FIELD)),
+    )
+}
+
+/// The camera the spike benchmark used: orbiting the terrain once every ~16 seconds.
+#[must_use]
+pub fn orbit_camera(time: f32) -> crate::Camera {
+    let (min, max) = bounds();
+    let mut camera = crate::Camera::default();
+    camera.frame(min, max, 16.0 / 9.0);
+    camera.yaw = time * 0.4;
+    camera
 }

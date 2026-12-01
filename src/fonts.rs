@@ -13,20 +13,22 @@ const BUNDLED: [&[u8]; 4] = [
     include_bytes!("../assets/fonts/jetbrains-mono/JetBrainsMono-Regular.ttf"),
 ];
 
-/// Registers the bundled fonts, then checks that every theme font family resolves.
+/// Registers the bundled fonts. Call before opening any window so the first frame uses them.
 ///
 /// Failures are reported, not fatal: text falls back to gpui's default fonts.
 pub fn register(cx: &App) -> Result<(), String> {
-    let text_system = cx.text_system();
-    text_system
+    cx.text_system()
         .add_fonts(BUNDLED.iter().map(|bytes| Cow::Borrowed(*bytes)).collect())
-        .map_err(|error| format!("could not load bundled fonts: {error:#}"))?;
+        .map_err(|error| format!("could not load bundled fonts: {error:#}"))
+}
 
+/// Checks that every theme font family resolves to a registered font.
+pub fn check(cx: &App) -> Result<(), String> {
     let Some(theme) = cx.try_global::<Theme>() else {
         return Ok(());
     };
     let font = &theme.font;
-    let available = text_system.all_font_names();
+    let available = cx.text_system().all_font_names();
     let missing: Vec<&str> = [&font.display_family, &font.ui_family, &font.mono_family]
         .into_iter()
         .map(AsRef::as_ref)

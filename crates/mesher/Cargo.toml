@@ -4,6 +4,13 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
+assets = { version = "0.1.0", path = "../assets" }
+blockdata = { version = "0.1.0", path = "../blockdata" }
+rayon = "1.12.0"
+schematic = { version = "0.1.0", path = "../schematic" }
 
 [lints]
 workspace = true
+
+[dev-dependencies]
+image = { version = "0.25.10", default-features = false, features = ["png"] }
